@@ -1,0 +1,61 @@
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class Main {
+
+    static int myNumber = (int)(Math.random() * 100 + 1);
+    static int attempts = 0;
+
+    public static void main(String[] args) {
+        openUI();
+    }
+
+    public static void openUI() {
+        JFrame frame = new JFrame("Rate die Zahl");
+        frame.setSize(400, 300);
+        frame.setLocation(100, 150);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(null);
+
+        JLabel text = new JLabel("Gebe eine Zahl zwischen 1 und 100 ein:");
+        text.setBounds(56, 50, 300, 30);
+        frame.add(text);
+
+        JTextField textField = new JTextField();
+        textField.setBounds(56, 100, 200, 30);
+        frame.add(textField);
+
+        JButton button = new JButton("Raten");
+        button.setBounds(270, 100, 80, 30);
+        frame.add(button);
+
+        JLabel feedback = new JLabel("");
+        feedback.setBounds(56, 150, 300, 30);
+        frame.add(feedback);
+
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String input = textField.getText();
+                try {
+                    int number = Integer.parseInt(input);
+                    attempts++;
+                    if (number == myNumber) {
+                        feedback.setText("Richtig geraten!!! Versuche: " + attempts);
+                        button.setEnabled(false); // Spiel beendet
+                    } else if (number < myNumber) {
+                        feedback.setText("Zu klein! Versuche: " + attempts);
+                    } else {
+                        feedback.setText("Zu groß! Versuche: " + attempts);
+                    }
+                    textField.setText(""); // Feld leeren
+                } catch (NumberFormatException ex) {
+                    feedback.setText("Bitte eine gültige Zahl eingeben!");
+                }
+            }
+        });
+
+        frame.setVisible(true);
+    }
+}
